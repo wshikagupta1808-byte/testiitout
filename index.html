@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10100f">
+    <meta name="description" content="Try on a fine-line tattoo in real time. Choose a design, placement, and color, all in your browser.">
+    <title>INKED — Your next tattoo, previewed</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Inked home">
+          <span class="wordmark-icon" aria-hidden="true">i</span>
+          <span>inked<span class="wordmark-period">.</span></span>
+        </a>
+        <div class="topbar-center"><span class="status-dot"></span> YOUR VIRTUAL STUDIO</div>
+        <a class="about-link" href="#privacy-note">How it works <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow">THE ART OF ALMOST</p>
+            <h1 id="page-title">A little ink.<br><span>A lot of you.</span></h1>
+            <p class="intro-description">Find your placement, play with color, and see the feeling before you make it real.</p>
+          </div>
+          <div class="intro-note">
+            <span class="note-mark" aria-hidden="true">✳</span>
+            <span>Made for trying on.<br>Not just imagining.</span>
+          </div>
+        </section>
+
+        <section class="studio" aria-label="Tattoo preview studio">
+          <div class="preview-column">
+            <div class="preview-heading">
+              <div>
+                <span class="section-kicker">YOUR CANVAS</span>
+                <h2>See it on you</h2>
+              </div>
+              <span class="live-indicator" id="live-indicator"><span></span><span id="live-label">READY WHEN YOU ARE</span></span>
+            </div>
+
+            <div class="camera-stage" id="camera-stage">
+              <video id="camera-video" autoplay playsinline muted aria-label="Live camera preview"></video>
+              <img id="photo-preview" alt="Your uploaded photo preview">
+              <div class="camera-grain" aria-hidden="true"></div>
+              <div class="camera-placeholder" id="camera-placeholder">
+                <div class="face-art" aria-hidden="true">
+                  <svg viewBox="0 0 230 300" fill="none">
+                    <path d="M47 106c0-58 28-91 69-91s69 33 69 91v50c0 60-30 111-69 111s-69-51-69-111v-50Z" />
+                    <path d="M49 107c-14-18-13-54 4-73 14 11 29 15 45 15 26 0 53-12 70-31 16 10 25 33 14 63" />
+                    <path d="M76 129c9-7 19-7 28 0m22 0c9-7 19-7 28 0M93 158l-5 9 9 3m18 1c-3 10-12 15-22 14m38 0c-10 1-19-4-22-14m-23 37c17 14 39 14 56 0" />
+                    <path d="M50 140c-15-5-19 7-15 23 3 13 9 18 19 16m126-39c15-5 19 7 15 23-3 13-9 18-19 16" />
+                  </svg>
+                </div>
+                <p class="placeholder-overline">YOUR FACE, YOUR RULES</p>
+                <p class="placeholder-title">Ready for a<br>little what if?</p>
+                <p class="placeholder-copy">Turn on your camera or add a photo to start your try-on.</p>
+                <div class="placeholder-actions">
+                  <button class="button button-primary" id="start-camera" type="button"><span aria-hidden="true">◎</span> Start camera</button>
+                  <button class="button button-quiet" id="upload-trigger" type="button"><span aria-hidden="true">↑</span> Upload a photo</button>
+                </div>
+              </div>
+              <div class="stage-corner stage-corner-top" aria-hidden="true">INKED STUDIO <span>01 / 01</span></div>
+              <div class="tracking-badge" id="tracking-status" role="status" aria-live="polite">CAMERA OFF</div>
+              <div class="stage-corner stage-corner-bottom" aria-hidden="true"><span class="stage-sparkle">✳</span> YOUR PREVIEW STAYS YOURS</div>
+              <div class="placement-guide" id="placement-guide" aria-hidden="true"></div>
+              <div class="tattoo-mark" id="tattoo-mark" aria-label="Tattoo preview; drag to fine-tune placement">
+                <svg id="tattoo-svg" viewBox="0 0 120 120" role="img" aria-label="Selected tattoo design"></svg>
+              </div>
+              <p class="camera-error" id="camera-error" role="status" hidden></p>
+            </div>
+
+            <div class="preview-toolbar">
+              <button class="toolbar-button" id="flip-camera" type="button" disabled><span aria-hidden="true">↔</span> Flip view</button>
+              <button class="toolbar-button" id="upload-toolbar" type="button"><span aria-hidden="true">＋</span> Use a photo</button>
+              <span class="toolbar-spacer"></span>
+              <button class="capture-button" id="capture-button" type="button" disabled><span aria-hidden="true">◉</span> Save preview</button>
+              <input id="photo-input" type="file" accept="image/*" hidden>
+            </div>
+            <p class="privacy-note" id="privacy-note"><span aria-hidden="true">⌑</span> Your frames stay on this device. The face model loads separately; no images are uploaded.</p>
+            <p class="placement-note">Your design follows your face. Drag to fine-tune its position.</p>
+          </div>
+
+          <aside class="controls-panel" aria-label="Customize tattoo">
+            <div class="controls-header">
+              <div>
+                <span class="section-kicker">MAKE IT YOURS</span>
+                <h2>Your design</h2>
+              </div>
+              <span class="step-count">01 <i>/</i> 04</span>
+            </div>
+
+            <fieldset class="control-group placement-group">
+              <legend><span class="control-number">01</span><span>Find your spot</span></legend>
+              <p class="control-hint">Choose a placement to begin.</p>
+              <div class="placement-options" id="placement-options">
+                <button class="placement-option" type="button" data-placement="forehead" aria-pressed="true"><span class="placement-icon icon-forehead" aria-hidden="true"></span><span>Forehead</span></button>
+                <button class="placement-option" type="button" data-placement="left-cheek" aria-pressed="false"><span class="placement-icon icon-left-cheek" aria-hidden="true"></span><span>Left cheek</span></button>
+                <button class="placement-option" type="button" data-placement="right-cheek" aria-pressed="false"><span class="placement-icon icon-right-cheek" aria-hidden="true"></span><span>Right cheek</span></button>
+                <button class="placement-option" type="button" data-placement="under-eye" aria-pressed="false"><span class="placement-icon icon-under-eye" aria-hidden="true"></span><span>Under eye</span></button>
+                <button class="placement-option" type="button" data-placement="jawline" aria-pressed="false"><span class="placement-icon icon-jawline" aria-hidden="true"></span><span>Jawline</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group design-group">
+              <legend><span class="control-number">02</span><span>Pick your design</span></legend>
+              <p class="control-hint">Bold, hand-drawn with a little magic.</p>
+              <div class="design-options" id="design-options">
+                <button class="design-option" type="button" data-design="flower" aria-pressed="true">
+                  <span class="design-preview design-flower" aria-hidden="true">✳</span><span>Wildflower</span>
+                </button>
+                <button class="design-option" type="button" data-design="moon" aria-pressed="false">
+                  <span class="design-preview design-moon" aria-hidden="true">☾</span><span>Moon phase</span>
+                </button>
+                <button class="design-option" type="button" data-design="stars" aria-pressed="false">
+                  <span class="design-preview design-stars" aria-hidden="true">✧</span><span>Star cluster</span>
+                </button>
+                <button class="design-option" type="button" data-design="butterfly" aria-pressed="false">
+                  <span class="design-preview design-butterfly" aria-hidden="true">♧</span><span>Butterfly</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group color-group">
+              <legend><span class="control-number">03</span><span>Choose your color</span></legend>
+              <div class="color-mode" role="group" aria-label="Color mode">
+                <button type="button" data-mode="single" aria-pressed="true">One color</button>
+                <button type="button" data-mode="blend" aria-pressed="false">Color blend</button>
+              </div>
+              <p class="control-hint" id="color-hint">Pick one, or make your own.</p>
+              <div class="color-options" id="color-options" role="group" aria-label="Tattoo color palette">
+                <button class="color-swatch swatch-ink" type="button" data-color="#322a37" aria-label="Ink, deep plum" aria-pressed="true"></button>
+                <button class="color-swatch swatch-rose" type="button" data-color="#d77b77" aria-label="Dusty rose" aria-pressed="false"></button>
+                <button class="color-swatch swatch-terracotta" type="button" data-color="#c6734d" aria-label="Terracotta" aria-pressed="false"></button>
+                <button class="color-swatch swatch-sage" type="button" data-color="#79917b" aria-label="Soft sage" aria-pressed="false"></button>
+                <button class="color-swatch swatch-blue" type="button" data-color="#7399a7" aria-label="Slate blue" aria-pressed="false"></button>
+                <button class="color-swatch swatch-gold" type="button" data-color="#c49c54" aria-label="Antique gold" aria-pressed="false"></button>
+                <label class="color-swatch custom-swatch" aria-label="Choose a custom color"><input id="custom-color" type="color" value="#322a37" aria-label="Custom tattoo color"><span aria-hidden="true">＋</span></label>
+              </div>
+              <div class="blend-selection" id="blend-selection" aria-live="polite" hidden></div>
+            </fieldset>
+
+            <fieldset class="control-group finish-group">
+              <legend><span class="control-number">04</span><span>Make it feel right</span></legend>
+              <label class="slider-label" for="size-slider"><span>Scale</span><output id="size-value" for="size-slider">100%</output></label>
+              <input class="range-slider" id="size-slider" type="range" min="60" max="150" value="100">
+              <label class="slider-label opacity-label" for="opacity-slider"><span>Ink softness</span><output id="opacity-value" for="opacity-slider">85%</output></label>
+              <input class="range-slider" id="opacity-slider" type="range" min="55" max="100" value="96">
+            </fieldset>
+
+            <div class="panel-footer">
+              <span class="footer-spark" aria-hidden="true">✳</span>
+              <p>Little magic, right where you want it.<br><span>Always talk to a licensed artist before getting inked.</span></p>
+            </div>
+          </aside>
+        </section>
+
+        <footer class="page-footer">
+          <span>INKED STUDIO <span class="footer-separator">/</span> A TRY-ON EXPERIMENT</span>
+          <span>DESIGNED TO BE YOURS <span aria-hidden="true">✳</span></span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
